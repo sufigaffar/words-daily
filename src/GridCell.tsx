@@ -3,6 +3,7 @@ import styles from './GridCell.module.scss';
 type Props = {
   letter: string;
   isHighlighted: boolean;
+  isHinted?: boolean;
   hasRightConnector: boolean;
   hasBottomConnector: boolean;
   hasLeftConnector: boolean;
@@ -10,7 +11,7 @@ type Props = {
   onClick: () => void;
 };
 
-export function GridCell({ letter, isHighlighted, hasRightConnector, hasBottomConnector, hasLeftConnector, hasTopConnector, onClick }: Props) {
+export function GridCell({ letter, isHighlighted, isHinted = false, hasRightConnector, hasBottomConnector, hasLeftConnector, hasTopConnector, onClick }: Props) {
   return (
     <div
       className={[
@@ -24,7 +25,7 @@ export function GridCell({ letter, isHighlighted, hasRightConnector, hasBottomCo
       <button
         onClick={onClick}
         disabled={letter !== '_'}
-        className={`${styles.box} ${isHighlighted ? styles.boxHighlighted : ''}`}
+        className={[styles.box, isHighlighted ? styles.boxHighlighted : '', isHinted ? styles.boxHinted : ''].filter(Boolean).join(' ')}
       >
         {letter === '_' ? '' : letter}
       </button>

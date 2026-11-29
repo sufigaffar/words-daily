@@ -1,0 +1,140 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-bg-page);
+    background-image:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(124, 130, 200, 0.14), transparent 70%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(106, 191, 138, 0.08), transparent 70%);
+}
+
+.area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    padding: 8px 0 calc(8px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Coach card, game and button share the game column's width and gap, centred as one group. */
+.column {
+    width: 350px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.coach {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 14px;
+    box-sizing: border-box;
+    background-color: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+    transition: background-color 0.2s, border-color 0.2s;
+
+    &.coachSuccess {
+        background-color: var(--color-bg-word);
+        border-color: var(--color-border-word);
+
+        .coachTitle,
+        .coachMessage strong {
+            color: var(--color-text-word);
+        }
+
+        .coachMessage {
+            color: var(--color-text-word);
+            opacity: 0.8;
+        }
+    }
+}
+
+.badge {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.badgeStep {
+    background: var(--gradient-brand);
+    color: #fff;
+}
+
+.badgeStuck {
+    background-color: var(--color-bg-accent-subtle);
+    border: 1px solid var(--color-border-disabled);
+    color: var(--color-text-accent);
+}
+
+.badgeSuccess {
+    background-color: #4fae75;
+    color: #fff;
+}
+
+.coachText {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    animation: coach-in 0.2s ease-out;
+}
+
+.coachTitle,
+.coachMessage {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.coachTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--color-text-accent);
+}
+
+.coachMessage {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-muted);
+
+    strong {
+        font-weight: 700;
+        color: var(--color-text-accent);
+    }
+}
+
+@keyframes coach-in {
+    from {
+        opacity: 0;
+    }
+}
+
+.actions {
+    height: 44px;
+}
+
+.actionIn {
+    animation: action-in 0.4s var(--ease-spring);
+}
+
+@keyframes action-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+}
