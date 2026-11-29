@@ -114,6 +114,21 @@
     }
 }
 
+/* A dashed accent ring that breathes on a suggested empty cell (practice round). */
+.box.boxHinted:not(:disabled) {
+    background-color: var(--color-bg-accent-subtle);
+    border: 1.5px dashed var(--color-border-hover);
+    box-shadow: none;
+    animation: hint-pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes hint-pulse {
+    from {
+        opacity: 0.45;
+        transform: scale(0.94);
+    }
+}
+
 @keyframes tile-place {
     from {
         transform: scale(0.7);

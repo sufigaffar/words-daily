@@ -1,3 +1,6 @@
+/* Mirrors the iOS How to Play screen: one spacing scale (8 / 12 / 16 / 20), cards with concentric
+   corners (16 outer, 8 inset, 8 inner), static illustrations. */
+
 .overlay {
     position: fixed;
     inset: 0;
@@ -21,359 +24,271 @@
     padding: 14px 24px;
     box-sizing: border-box;
     flex-shrink: 0;
+    position: relative;
+    z-index: 1;
 
     .bannerBy {
         color: rgba(255, 255, 255, 0.55);
     }
 }
 
-/* Default: small phones (iPhone SE, ~667px tall) */
-.card {
+.page {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 20px;
     flex: 1;
     min-height: 0;
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
-    padding: 14px 16px;
+    padding: 20px 20px calc(8px + env(safe-area-inset-bottom, 0px));
     box-sizing: border-box;
-
-    /* Mid phones: iPhone 14, ~844px tall */
-    @media (min-height: 720px) {
-        padding: 20px 20px;
-        gap: 16px;
-    }
-
-    /* Large phones: iPhone 14 Plus / Pro Max, ~932px tall */
-    @media (min-height: 860px) {
-        padding: 28px 24px;
-        gap: 20px;
-    }
 }
 
+/* Scrolls on short screens; bleeds past the page padding so card shadows aren't clipped. */
 .scrollContent {
     display: flex;
     flex-direction: column;
     flex: 1;
-    overflow-y: auto;
     min-height: 0;
+    overflow-y: auto;
+    margin: -6px -20px;
+    padding: 6px 20px;
 }
 
-.heading {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--color-text-accent);
-    align-self: flex-start;
-
-    @media (min-height: 720px) {
-        font-size: 1.2rem;
-    }
-
-    @media (min-height: 860px) {
-        font-size: 1.35rem;
-    }
-}
-
+/* Cards stretch to share the height (up to a cap), and the group centres when there's room to spare. */
 .steps {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    flex: 1;
-    min-height: 0;
+    gap: 12px;
+    flex: 1 0 auto;
     justify-content: center;
+}
 
-    @media (min-height: 720px) {
-        gap: 14px;
-    }
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-bottom: 4px;
+}
 
-    @media (min-height: 860px) {
-        gap: 18px;
-    }
+.heading {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--color-text-accent);
+}
+
+.subheading {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-muted);
 }
 
 .step {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
+    align-items: stretch;
+    gap: 12px;
+    flex: 1 0 auto;
+    min-height: 132px;
+    max-height: 148px;
+    padding: 8px;
+    box-sizing: border-box;
     background-color: var(--color-bg-surface);
     border: 1px solid var(--color-border-default);
-    border-radius: 14px;
-    padding: 14px 16px;
+    border-radius: 16px;
     box-shadow: var(--shadow-card);
-    animation: step-in 0.5s var(--ease-out) backwards;
+    animation: step-in 0.4s var(--ease-out) backwards;
 
-    &:nth-child(3) { animation-delay: 0.08s; }
-    &:nth-child(4) { animation-delay: 0.16s; }
-
-    @media (min-height: 720px) {
-        padding: 20px 20px;
-        gap: 14px;
-    }
-
-    @media (min-height: 860px) {
-        padding: 28px 24px;
-        gap: 18px;
-    }
-}
-
-.stepLabel {
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--color-text-muted);
-    text-align: center;
-    line-height: 1.4;
-
-    @media (min-height: 720px) {
-        font-size: 0.95rem;
-    }
-
-    @media (min-height: 860px) {
-        font-size: 1.05rem;
-    }
+    &:nth-child(3) { animation-delay: 0.06s; }
+    &:nth-child(4) { animation-delay: 0.12s; }
 }
 
 @keyframes step-in {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(8px);
     }
 }
 
-/* --- Mini grid (step 1) --- */
-
-.miniGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 4px;
-    font-family: var(--font-sans);
-
-    @media (min-height: 720px) {
-        gap: 5px;
-    }
+.stepText {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 8px;
 }
 
-.miniCell {
-    width: 32px;
-    height: 32px;
-    border-radius: 7px;
-    border: 1px solid var(--color-border-default);
-    background-color: var(--color-bg-page);
+.stepNumber {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--color-text-cell);
-
-    @media (min-height: 720px) {
-        width: 40px;
-        height: 40px;
-        font-size: 0.95rem;
-    }
-
-    @media (min-height: 860px) {
-        width: 48px;
-        height: 48px;
-        font-size: 1.1rem;
-    }
+    background: var(--gradient-brand);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 10px;
 }
 
-.miniCellFilled {
-    background-color: var(--color-bg-accent-subtle);
-    border-color: var(--color-border-disabled);
-    box-shadow: var(--shadow-tile-filled);
+.stepTitle {
+    font-size: 15px;
+    font-weight: 700;
     color: var(--color-text-accent);
 }
 
-.miniCellWord {
-    background-color: var(--color-bg-word);
-    border-color: var(--color-border-word);
-    color: var(--color-text-word);
-}
-
-/* --- Mini score row (step 2) --- */
-
-.miniScoreWrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-
-    @media (min-height: 720px) {
-        gap: 12px;
-    }
-}
-
-.miniRow {
-    display: flex;
-    gap: 4px;
-
-    @media (min-height: 720px) {
-        gap: 5px;
-    }
-}
-
-.miniRowCell {
-    width: 32px;
-    height: 32px;
-    border-radius: 7px;
-    border: 1px solid var(--color-border-default);
-    background-color: var(--color-bg-page);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--color-text-word);
-
-    @media (min-height: 720px) {
-        width: 40px;
-        height: 40px;
-        font-size: 0.95rem;
-    }
-
-    @media (min-height: 860px) {
-        width: 48px;
-        height: 48px;
-        font-size: 1.1rem;
-    }
-}
-
-.miniRowCellWord {
-    background-color: var(--color-bg-word);
-    border-color: var(--color-border-word);
-    font-family: var(--font-sans);
-}
-
-.scoreBadge {
-    font-size: 0.85rem;
+.stepDetail {
+    margin-top: 2px;
+    font-size: 13px;
     font-weight: 500;
-    color: var(--color-text-word);
-    background-color: var(--color-bg-word);
-    border: 1px solid var(--color-border-word);
-    border-radius: 999px;
-    padding: 2px 10px;
-    font-weight: 700;
-    font-family: var(--font-sans);
-
-    @media (min-height: 720px) {
-        font-size: 0.95rem;
-    }
-
-    @media (min-height: 860px) {
-        font-size: 1.05rem;
-        padding: 3px 9px;
-    }
+    color: var(--color-text-muted);
 }
 
-/* --- Mini letter preview (step 3) --- */
+.stepArt {
+    flex-shrink: 0;
+    width: 144px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 0;
+    border-radius: 8px;
+    background-color: var(--color-bg-page);
+    font-family: var(--font-sans);
+}
+
+/* --- Mini tiles --- */
+
+.miniCell {
+    width: 24px;
+    height: 24px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    border: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-accent);
+
+    &.small {
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
+    }
+
+    &.filled {
+        background-color: var(--color-bg-accent-subtle);
+        border-color: var(--color-border-disabled);
+        box-shadow: inset 0 -2px 0 rgba(84, 88, 168, 0.12);
+    }
+
+    &.slot {
+        background-color: var(--color-bg-accent-subtle);
+        border: 1.5px dashed var(--color-border-hover);
+    }
+
+    &.word {
+        background-color: var(--color-bg-word);
+        border-color: var(--color-border-word);
+        color: var(--color-text-word);
+    }
+}
 
 .miniPreview {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background-color: var(--color-bg-page);
-    border: 1px solid var(--color-border-default);
-    border-radius: 10px;
-    padding: 10px 16px;
-    font-family: var(--font-sans);
-
-    @media (min-height: 720px) {
-        padding: 14px 22px;
-        gap: 10px;
-    }
-
-    @media (min-height: 860px) {
-        padding: 18px 28px;
-        gap: 12px;
-    }
+    gap: 6px;
 }
 
-.miniCurrentLetter {
-    font-size: 1.75rem;
-    font-weight: 800;
-    color: #ffffff;
-    background: var(--gradient-brand);
-    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15), var(--shadow-button);
-    border-radius: 0.3em;
-    padding: 0.18em 0.32em;
-    line-height: 1;
-    font-family: var(--font-sans);
-
-    @media (min-height: 720px) {
-        font-size: 2.2rem;
-    }
-
-    @media (min-height: 860px) {
-        font-size: 2.75rem;
-    }
-}
-
-.miniNextLetters {
-    display: flex;
-    flex-direction: row;
-    gap: 8px;
-    font-family: var(--font-sans);
-
-    span {
-        font-size: 0.9rem;
-        font-weight: 600;
-        color: var(--color-text-muted);
-        line-height: 1;
-
-        &:first-child {
-            color: var(--color-text-accent);
-        }
-
-        @media (min-height: 720px) {
-            font-size: 1.1rem;
-        }
-
-        @media (min-height: 860px) {
-            font-size: 1.3rem;
-        }
-    }
-}
-
-/* --- Play button --- */
-
-.playButton {
+.miniCurrent {
+    width: 40px;
+    height: 40px;
+    margin-right: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 100%;
-    padding: 11px 20px;
-    border: none;
-    border-radius: 12px;
+    border-radius: 10px;
     background: var(--gradient-brand);
     box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.15), var(--shadow-button);
     color: #fff;
-    font-family: var(--font-serif);
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    transition: filter 0.15s, transform 0.15s;
-    box-sizing: border-box;
-    flex-shrink: 0;
+    font-size: 22px;
+    font-weight: 800;
+}
 
-    @media (min-height: 860px) {
-        padding: 14px 20px;
-        font-size: 1.05rem;
+.miniChip {
+    width: 24px;
+    height: 24px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    border: 1px solid var(--color-border-default);
+    background-color: var(--color-bg-surface);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--color-text-muted);
+
+    &.miniChipNext {
+        background-color: var(--color-bg-accent-subtle);
+        border-color: var(--color-border-disabled);
+        color: var(--color-text-accent);
     }
+}
+
+.miniPlacement {
+    display: grid;
+    grid-template-columns: repeat(4, 24px);
+    gap: 4px;
+}
+
+.miniScoring {
+    display: grid;
+    grid-template-columns: repeat(5, 22px);
+    gap: 3px;
+}
+
+.miniDisc {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-brand);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* --- Buttons --- */
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.privacy {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    opacity: 0.8;
+    text-decoration: none;
 
     &:hover {
-        filter: brightness(1.08);
-    }
-
-    &:active {
-        transform: translateY(1px) scale(0.99);
+        color: var(--color-text-accent);
+        opacity: 1;
     }
 }

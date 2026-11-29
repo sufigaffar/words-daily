@@ -31,7 +31,7 @@ function saveGame(boxes: string[], currentTurn: number, history: number[], undoU
 
 type GameState = 'playing' | 'finished';
 
-function computeHighlights(rowMatches: WordMatch[], columnMatches: WordMatch[]) {
+export function computeHighlights(rowMatches: WordMatch[], columnMatches: WordMatch[]) {
   const highlighted = new Set<number>();
   const right = new Set<number>();
   const bottom = new Set<number>();

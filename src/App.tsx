@@ -3,6 +3,7 @@ import styles from './App.module.scss';
 import { useGame } from "./useGame.ts";
 import { BestGridModal } from "./BestGridModal.tsx";
 import { HowToPlayModal } from "./HowToPlayModal.tsx";
+import { TutorialView } from "./TutorialView.tsx";
 import { WordGrid } from "./WordGrid.tsx";
 import { CookieBanner } from "./CookieBanner.tsx";
 import { getStoredConsent } from "./consent.ts";
@@ -46,13 +47,20 @@ function App() {
   const [modalClosed, setModalClosed] = React.useState(false);
   const showModal = gameState === 'finished' && !modalClosed;
 
-  const [howToPlayClosed, setHowToPlayClosed] = React.useState(hasEverPlayed);
+  // First visit: the rules, then an optional practice round. Both stay reachable from the "?" button.
+  const [onboarding, setOnboarding] = React.useState<'howToPlay' | 'tutorial' | null>(() => (hasEverPlayed() ? null : 'howToPlay'));
+  const [isFirstRun, setIsFirstRun] = React.useState(() => !hasEverPlayed());
+  const finishOnboarding = () => {
+    markHasPlayed();
+    setIsFirstRun(false);
+    setOnboarding(null);
+  };
   const [cookieBannerOpen, setCookieBannerOpen] = React.useState(() => getStoredConsent() === null);
 
   React.useEffect(() => {
     if (gameState === 'finished') {
       markHasPlayed();
-      setHowToPlayClosed(true);
+      setIsFirstRun(false);
     }
   }, [gameState]);
 
@@ -66,7 +74,7 @@ function App() {
               Insights
             </button>
           )}
-          <button className={styles.helpButton} onClick={() => setHowToPlayClosed(false)} aria-label="How to play">
+          <button className={styles.helpButton} onClick={() => setOnboarding('howToPlay')} aria-label="How to play">
             ?
           </button>
         </div>
@@ -125,9 +133,11 @@ function App() {
 
       {cookieBannerOpen && <CookieBanner onChoice={() => setCookieBannerOpen(false)} />}
 
-      {!howToPlayClosed && (
-        <HowToPlayModal onClose={() => setHowToPlayClosed(true)} />
+      {onboarding === 'howToPlay' && (
+        <HowToPlayModal isFirstRun={isFirstRun} onPlay={finishOnboarding} onPractice={() => setOnboarding('tutorial')} />
       )}
+
+      {onboarding === 'tutorial' && <TutorialView onFinish={finishOnboarding} />}
 
       {showModal && (
         <BestGridModal
